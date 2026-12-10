@@ -25,14 +25,13 @@ All three checks must pass without network access. Do not commit generated `dist
 
 - Full CI workflow (`.github/workflows/ci.yml`) runs `npm ci` and `npm test`.
 - Live smoke script (`npm run smoke:live-export-gate`) requires live external endpoints and does not run in Coding-Box.
-- Semantic PR title validation (`.github/workflows/semantic_pr.yml`): use a Conventional Commits PR title such as `fix(deps): ...`, `fix: ...`, or `chore: ...`.
 
 ## Protected Test Paths and Diff Scope
 
-- The existing test suites, `src/test/**`, `vite.config.ts`, `eslint.config.js`, and `tsconfig*.json` are protected (`protectedTestPaths`). Do not weaken, skip, or modify existing tests, or relax test, lint, or TypeScript settings, to make a failing check pass. If the issue requires editing one of these files, say why in the pull request.
+- Pre-existing `src/**/*.test.ts`, `src/**/*.test.tsx`, `src/test/**`, `package.json`, `package-lock.json`, `vite.config.ts`, `eslint.config.js`, and `tsconfig*.json` are protected (`protectedTestPaths`). Do not weaken, skip, or modify existing tests, or relax test, lint, or TypeScript settings, to make a failing check pass. If the issue requires editing one of these files, say why in the pull request.
 - `src/fixtures/**` is application code that the tests also import. Do not change a fixture only to make a failing test pass.
-- You may add a new `*.test.ts` or `*.test.tsx` file when a bug fix or security remediation needs regression coverage. Test suites are listed by name in `protectedTestPaths`, so a new one is protected once a maintainer adds it there.
-- Keep diffs tightly scoped to the issue. Do not modify `.github/workflows/` or unrelated docs unless explicitly required.
+- You may add a new `*.test.ts` or `*.test.tsx` regression test file when a bug fix or security remediation needs coverage; newly added test files do not trigger the Oracle Wall modification warning.
+- Keep diffs tightly scoped to the issue and avoid editing unrelated docs unless explicitly required.
 
 ## Security and Dependency Remediation Guidelines
 
