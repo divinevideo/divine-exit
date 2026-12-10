@@ -39,6 +39,7 @@ All three checks must pass without network access. Do not commit generated `dist
 - For npm dependency updates, keep `package.json` and `package-lock.json` minimal and consistent so `npm ci --ignore-scripts` remains deterministic and offline-safe.
 - Avoid introducing `dangerouslySetInnerHTML`, unsafe URL handling, or untrusted HTML rendering. Keep export file generation and download handling safe against injection.
 - Never log, echo, or commit secrets, tokens, or user credentials.
+- The owner export client authorizes each request with a NIP-98 event (`src/lib/nip98.ts`, called from `src/lib/ownerExportClient.ts`). Keep it bound to that request through the `u` and `method` tags, plus the `payload` hash when there is a body. Sign a new event for every request, and never a broader or reusable one.
 - Keep unit tests deterministic under `jsdom` with zero live external network requests.
 
 ## Review and Commit Expectations
