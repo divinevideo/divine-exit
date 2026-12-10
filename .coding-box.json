@@ -28,5 +28,12 @@
       "description": "Offline React/Vite lint, Vitest, typecheck/build checks, and dependency remediation rules"
     }
   ],
-  "protectedTestPaths": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test/**"]
+  "protectedTestPaths": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/test/**",
+    "vite.config.ts",
+    "eslint.config.js",
+    "tsconfig*.json"
+  ]
 }
