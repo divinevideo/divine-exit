@@ -43,7 +43,7 @@ All three checks must pass without network access. Do not commit generated `dist
 
 ## Review and Commit Expectations
 
-- Keep TypeScript types strict under `tsconfig.app.json` and resolve all ESLint warnings cleanly.
+- Keep TypeScript types strict under `tsconfig.app.json` and do not add ESLint warnings. The `lint` check fails only on errors, so read its output for warnings.
 - Verify `npm run lint`, `npx vitest run --no-cache`, and `npm run build` before finalizing a commit, and write concise, factual commit and pull request descriptions.
 - Keep `package-lock.json` synchronized with `package.json` so `npm ci --ignore-scripts` remains deterministic in offline container environments, and avoid adding unnecessary runtime dependencies.
 
