@@ -17,6 +17,8 @@ Coding-Box installs dependencies during baseline seeding using `npm ci --ignore-
 2. `npx vitest run --no-cache` (runs the Vitest unit suite without writing cache to read-only `node_modules/.vite`)
 3. `npm run build` (`tsc -p tsconfig.app.json --noEmit && vite build`)
 
+`npm run build` typechecks `src/` only. No check typechecks `scripts/` or `vite.config.ts`, so verify type-level changes there by reading them.
+
 All three checks must pass without network access. Do not commit generated `dist/` output.
 
 ## CI-Only Checks (Not Run Inside Coding-Box)
