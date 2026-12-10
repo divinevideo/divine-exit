@@ -24,7 +24,16 @@
     },
     {
       "path": ".coding-box/rules.md",
-      "paths": ["src/**", "scripts/**", "package.json", "package-lock.json", "vite.config.ts"],
+      "paths": [
+        "src/**",
+        "scripts/**",
+        "package.json",
+        "package-lock.json",
+        "vite.config.ts",
+        "eslint.config.js",
+        "tsconfig*.json",
+        "index.html"
+      ],
       "description": "Offline React/Vite lint, Vitest, typecheck/build checks, and dependency remediation rules"
     }
   ],
