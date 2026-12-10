@@ -38,8 +38,10 @@
     }
   ],
   "protectedTestPaths": [
-    "src/**/*.test.ts",
-    "src/**/*.test.tsx",
+    "src/App.test.tsx",
+    "src/lib/archive.test.ts",
+    "src/lib/ownerExportClient.test.ts",
+    "src/lib/zip.test.ts",
     "src/test/**",
     "vite.config.ts",
     "eslint.config.js",

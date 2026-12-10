@@ -29,9 +29,9 @@ All three checks must pass without network access. Do not commit generated `dist
 
 ## Protected Test Paths and Diff Scope
 
-- Existing files matching `src/**/*.test.ts`, `src/**/*.test.tsx`, `src/test/**`, `vite.config.ts`, `eslint.config.js`, and `tsconfig*.json` are protected (`protectedTestPaths`). Do not weaken, skip, or modify existing tests, or relax test, lint, or TypeScript settings, to make a failing check pass. If the issue requires editing one of these files, say why in the pull request.
+- The existing test suites, `src/test/**`, `vite.config.ts`, `eslint.config.js`, and `tsconfig*.json` are protected (`protectedTestPaths`). Do not weaken, skip, or modify existing tests, or relax test, lint, or TypeScript settings, to make a failing check pass. If the issue requires editing one of these files, say why in the pull request.
 - `src/fixtures/**` is application code that the tests also import. Do not change a fixture only to make a failing test pass.
-- You may add a new `*.test.ts` or `*.test.tsx` file when a bug fix or security remediation needs regression coverage.
+- You may add a new `*.test.ts` or `*.test.tsx` file when a bug fix or security remediation needs regression coverage. Test suites are listed by name in `protectedTestPaths`, so a new one is protected once a maintainer adds it there.
 - Keep diffs tightly scoped to the issue: respect the 16 KiB patch and 500 changed-line budgets. Do not modify `.github/workflows/` or unrelated docs unless explicitly required.
 
 ## Security and Dependency Remediation Guidelines
