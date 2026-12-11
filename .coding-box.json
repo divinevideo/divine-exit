@@ -1,0 +1,50 @@
+{
+  "stack": "node",
+  "instance": "standard-2",
+  "lockfiles": ["package.json", "package-lock.json"],
+  "installCommand": "npm ci --ignore-scripts",
+  "checks": [
+    {
+      "name": "lint",
+      "command": "npm run lint"
+    },
+    {
+      "name": "test",
+      "command": "npx vitest run --no-cache"
+    },
+    {
+      "name": "build",
+      "command": "npm run build"
+    }
+  ],
+  "rules": [
+    {
+      "path": "AGENTS.md",
+      "description": "Repository context, trust boundary, and contribution rules"
+    },
+    {
+      "path": ".coding-box/rules.md",
+      "paths": [
+        "src/**",
+        "scripts/**",
+        "package.json",
+        "package-lock.json",
+        "vite.config.ts",
+        "eslint.config.js",
+        "tsconfig*.json",
+        "index.html"
+      ],
+      "description": "Offline React/Vite lint, Vitest, typecheck/build checks, and dependency remediation rules"
+    }
+  ],
+  "protectedTestPaths": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/test/**",
+    "package.json",
+    "package-lock.json",
+    "vite.config.ts",
+    "eslint.config.js",
+    "tsconfig*.json"
+  ]
+}
